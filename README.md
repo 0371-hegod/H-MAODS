@@ -69,4 +69,80 @@ Rather than running heavy multi-model pipelines on trivial prompts, compute scal
 
 ## Looking for Collaborators & Engineering Feedback
 
-This repository currently hosts the v1.1 design specification. If you are an AI engineer or full-stack builder interested in multi-agent orchestration (LangGraph, AutoGen, custom state machines) and want to collaborate on turning this into a lightweight consumer MVP, feel free to open an **Issue** or reach out!
+This repository currently hosts the v1.1 design specification. If you are an AI engineer or full-stack builder interested in multi-agent orchestration (LangGraph, AutoGen, custom state machines) and want to collaborate on turning this into a lightweight consumer MVP, feel free to open an **Issue** or reach out!                                                 ---
+
+## 6. v2.0 Architecture Extensions: Reliability, Goal Alignment & Execution Modes
+
+To move from multi-model deliberation toward a dependable, outcome-oriented system for complex tasks, H-MAODS introduces deeper reliability guardrails, specialized execution modes, and a 14-module logical architecture.
+
+### Core Reliability Mechanisms
+
+1. **Intelligent Task Decomposition & DAG Planning (Priority: P0)**  
+   Breaks complex goals into subtasks with explicit dependency graphs (DAG), identifying parallelizable work, blocking dependencies, and dynamic re-ordering when intermediate results change requirements.
+2. **Uncertainty Management & Confidence Calibration (Priority: P0)**  
+   Separates verified facts, supported explanations, plausible hypotheses, contested claims, and unknowns—while calibrating model self-reported confidence against historical empirical accuracy per task type.
+3. **Common Blind-Spot Detection (Priority: P0)**  
+   Actively probes for shared blind spots where multiple models agree due to identical assumptions, missing variables, unverified premises, or overlapping sources—introducing alternative reasoning paths and independent evidence checks.
+4. **Automated Quality Evaluation & Acceptance Gates (Priority: P0)**  
+   Defines task-specific evaluation criteria with **hard pass/fail gates** (e.g., runnable code, passing tests, zero critical flaws) and **weighted soft metrics** (e.g., historical accuracy vs. visual polish), tuned to user priorities.
+5. **Dynamic Capability Profiling & Routing (Priority: P0)**  
+   Maintains empirical performance records per model across coding, factual verification, math, multimodal understanding, latency, error rate, and cost—routing by measured capability rather than brand or parameter size alone.
+6. **Adversarial & Counterfactual Testing (Priority: P1)**  
+   Actively stress-tests plans and outputs against edge cases, malformed inputs, network drops, concurrent write conflicts, tool-injection risks, and "what-if" condition changes.
+7. **Multi-Solution Competition & Benchmarking (Priority: P1)**  
+   Allows competing approaches or prototypes to run in parallel under identical test conditions and be selected by empirical benchmark results rather than pure debate.
+8. **Project Knowledge Base & Epistemic Memory (Priority: P1)**  
+   Stores reusable, domain-scoped knowledge tagged by epistemic status (*verified*, *provisional*, *unverified hypothesis*, *refuted*, *stale*) with source provenance and verification timestamps.
+9. **Proactive Anomaly Detection & Early Warning (Priority: P1)**  
+   Monitors execution health for stalls, debate loops, test regressions, stale sources, quality drops, or budget thresholds—surfacing alerts and options without taking unauthorized autonomous actions.
+10. **Multi-Model Context & Information Governance (Priority: P1)**  
+    Maintains shared task state, requirements, evidence, and artifacts alongside isolated working contexts during independent analysis so early cross-contamination does not bias initial reasoning.
+11. **Fault Tolerance & Idempotent Recovery (Priority: P1)**  
+    Supports checkpointing, retries, model failover, conflict resolution, and resume-from-checkpoint while guarding against re-executing non-idempotent side effects.
+12. **User Preference Modeling vs. Objective Truth (Priority: P1–P2)**  
+    Adapts to user preferences (detail level, speed vs. thoroughness, budget trade-offs, opt-in proactive suggestions) while keeping factual verification strictly independent of subjective preference.
+
+### Four Switchable & Composable Execution Modes
+
+* **Fast Execution Mode:** Minimizes model count and deliberation rounds for low-latency completion on straightforward tasks.
+* **Deep Deliberation Mode:** Maximizes independent analysis, cross-examination, and external evidence checks for high-stakes or ambiguous problems.
+* **Adversarial Testing Mode:** Focuses on failure modes, edge cases, counterexamples, and security/reliability vulnerabilities.
+* **Exploratory / Innovation Mode:** Encourages diverse, non-obvious approaches and alternatives before converging.
+
+Modes can be selected manually, recommended automatically, or chained across phases (e.g., *Exploratory → Fast Execution → Adversarial Testing*).
+
+### Goal Alignment Monitor (Anti-Drift Guardrail)
+
+Preserves an immutable record of the user's initial objective and constraints, continuously checking whether ongoing work or proposed expansions serve the original goal or cause **Goal Drift** (such as turning a requested lightweight tool into an over-scoped system without explicit user approval).
+
+### 14-Module Logical Architecture
+
+| # | Module | Core Responsibility |
+| :--- | :--- | :--- |
+| 01 | **User Control Center** | Human steering, approvals, direction changes, and sign-off |
+| 02 | **Model Router & Capability Manager** | Provider routing, capability scoring, budget/credit enforcement |
+| 03 | **Task Planner & Dependency Engine** | Task breakdown, DAG dependencies, scheduling & priority |
+| 04 | **Independent Analysis & Collaboration** | Isolated first passes and coordinated multi-agent execution |
+| 05 | **Cross-Review & Dissent Engine** | Structured critique, severity-graded objections, minority dissent |
+| 06 | **External Evidence & Verification** | Source independence checks, sandbox execution, empirical validation |
+| 07 | **Blind-Spot Detection** | Shared assumption audits, missing variables, alternative hypotheses |
+| 08 | **Iterative Refinement Loop** | Targeted fixes, regression checks, bounded retry loops |
+| 09 | **Proactive Expansion Advisor** | Opt-in risk/improvement suggestions with explicit cost/risk trade-offs |
+| 10 | **Quality & Acceptance Evaluator** | Hard acceptance gates, weighted quality rubrics, delivery sign-off |
+| 11 | **Knowledge & Memory Store** | Epistemic knowledge base, provenance, verified history |
+| 12 | **Versioning & Audit Log** | State snapshots, evidence traceability, rollback support |
+| 13 | **Security & Fault Tolerance** | Permissions, sandboxing, retries, failover, idempotent recovery |
+| 14 | **Goal Alignment Monitor** | Continuous alignment checks against original user goals & scope |
+
+*(Note: These 14 modules represent logical responsibilities and can be co-located or combined into a small set of services during early development.)*
+
+### Guiding Principle
+
+> Models may debate, but the system must optimize for **verifiable outcomes**; it may pursue higher quality, but never at the cost of **unbounded resource burn**; it may propose bold ideas, but never **silently alter the user's goal**.
+
+### Phased Build Priority
+
+1. **Tier 1 (Core Reliability):** Task/DAG planning, isolated analysis, dissent & cross-review, external/sandbox verification, human steering.
+2. **Tier 2 (Deliverable & Goal Integrity):** Quality acceptance gates, blind-spot detection, goal alignment monitor, versioning/rollback.
+3. **Tier 3 (Operational Resilience):** Dynamic capability profiling, epistemic knowledge base, fault/idempotent recovery, proactive alerts.
+4. **Tier 4 (Future Horizons):** Long-horizon autonomous project management, cross-system tool/API orchestration, and multimodal joint deliberation.
