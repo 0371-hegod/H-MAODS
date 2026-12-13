@@ -146,3 +146,43 @@ Preserves an immutable record of the user's initial objective and constraints, c
 2. **Tier 2 (Deliverable & Goal Integrity):** Quality acceptance gates, blind-spot detection, goal alignment monitor, versioning/rollback.
 3. **Tier 3 (Operational Resilience):** Dynamic capability profiling, epistemic knowledge base, fault/idempotent recovery, proactive alerts.
 4. **Tier 4 (Future Horizons):** Long-horizon autonomous project management, cross-system tool/API orchestration, and multimodal joint deliberation.
+---
+
+## 7. Finalizing the v1.0 Baseline: Six Guardrails, Five-Layer Architecture & Core Principles
+
+Rather than expanding the feature list indefinitely, H-MAODS consolidates its design around six final reliability/governance mechanisms, a unified five-layer architecture, and three non-negotiable baseline principles—marking the transition from conceptual exploration to a formal **v1.0 Design & Technical Requirements Specification** and prototype validation.
+
+### Six Final Governance & Reliability Mechanisms
+
+1. **Evidence Hierarchy & Provenance**  
+   Ranks evidence by reliability (primary files/raw data/experimental results, authoritative bodies, credible research, independent multi-source reports, model inference, and unverified web claims), tracking source, reliability, timestamp, and scope—while guarding against syndicated/reposted sources masquerading as independent proof.
+2. **Bias & Conflict-of-Interest Audit**  
+   Checks for training/cultural/source biases, sycophancy toward user phrasing, anchoring on initial proposals, and artificial consensus-seeking—preventing models from bending facts to please users or refusing correction to defend first drafts.
+3. **Independent Audit & Verification**  
+   Uses dynamically selected auditors or independent verification environments (separate test runners, fresh fact-checks, independent re-computation) with minimal exposure to prior execution bias to audit final outputs.
+4. **Resource Budgeting & Marginal Return Gating**  
+   Enforces explicit time, API, compute, and iteration budgets alongside minimum quality thresholds and expected marginal gain—stopping extra deliberation loops when returns diminish, while permitting higher verification spend on high-stakes tasks.
+5. **Rule Versioning & Controlled Change Governance**  
+   Stores system rules (routing, dissent triggers, evidence tiers, acceptance gates, permissions, safety rules) in a versioned rule store with rollback support; models may propose rule changes, but cannot self-authorize changes to top-level rules without human approval.
+6. **Failure Case Repository**  
+   Systematically records failures—which model erred, root cause, why peers missed it, which check caught it, whether shared blind spots occurred, whether fixes caused regressions, and how to prevent recurrence—turning past mistakes into structured engineering lessons.
+
+### Five-Layer System Architecture
+
+* **Layer 1 — Human Governance:** User control, goal management, approvals, and rule governance
+* **Layer 2 — Intelligent Collaboration:** Multi-model routing/access, isolated analysis, dynamic task allocation, and task/DAG planning
+* **Layer 3 — Deliberation & Verification:** Dynamic dissent, cross-review, blind-spot detection, external verification, and independent audit
+* **Layer 4 — Execution & Evolution:** Tool execution, quality acceptance gates, iterative refinement, proactive suggestions, and knowledge accumulation
+* **Layer 5 — Infrastructure & Security:** Permissions, resource/compute scheduling, fault recovery, version/audit logging, and data security
+
+*(Cross-cutting concerns—**Goal Alignment Monitoring**, **Budget Control**, **Evidence Provenance**, and **Human Steering**—span all five layers.)*
+
+### Three Baseline Principles
+
+> 1. **Never idolize any single model:** No model family or release has guaranteed correctness by default.  
+> 2. **Never confuse consensus with truth:** Agreement among models only shows alignment, not ground-truth validity; evidence and verification remain decisive.  
+> 3. **Never place the system above the user:** The system may assist, analyze, propose, and execute, but must never silently alter user goals, cross permission boundaries, or override final human authority.
+
+### Specification Freeze & Next Step
+
+H-MAODS is defined as a human-steered, evidence-verified, outcome-driven work system—not merely a multi-model chat room. With this section, core feature expansion pauses so work can focus on **v1.0 Design & Technical Requirements Documentation** and **hands-on prototype validation**.
